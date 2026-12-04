@@ -1,5 +1,7 @@
 #include "Grid.hpp"
 #include "GameException.hpp"
+#include "DeadState.hpp"
+#include <memory>
 
 Grid::Grid(int width, int height, bool toric)
     : width(width), height(height), toric(toric)
@@ -7,7 +9,13 @@ Grid::Grid(int width, int height, bool toric)
     if (width <= 0 || height <= 0) {
         throw GameException("Invalid grid size");
     }
-    cells.assign(height, std::vector<Cell>(width, Cell(false)));
+    cells.resize(height);                       // height lignes vides
+    for (auto& row : cells) {
+        row.reserve(width);                     // une seule allocation par ligne
+        for (int x = 0; x < width; x++) {
+            row.emplace_back(std::make_unique<DeadState>());   // chaque cellule possède son état
+        }
+    }
 }
 
 const Cell& Grid::getCell(int x, int y) const {

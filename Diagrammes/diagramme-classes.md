@@ -48,7 +48,7 @@ classDiagram
         +countAliveNeighbours(int x, int y) int
         +getWidth() int
         +getHeight() int
-        +operator==(Grid other) bool
+        +operator==(const Grid& other) bool
     }
  
     class Game {
@@ -57,14 +57,14 @@ classDiagram
         +Game(Grid grid)
         +step() void
         +isStable() bool
-        +getGrid() Grid
+        +getGrid() const Grid&
         +getIteration() int
     }
  
     %% ===== Fichiers =====
     class FileManager {
         +load(string path)$ Grid
-        +save(Grid grid, string folder, int iteration)$ void
+        +save(const Grid& grid, string folder, int iteration)$ void
     }
  
     %% ===== Exceptions =====
@@ -75,19 +75,19 @@ classDiagram
     %% ===== Affichage =====
     class Renderer {
         <<interface>>
-        +render(Grid grid)* void
+        +render(const Grid& grid)* void
         +~Renderer()
     }
  
     class ConsoleRenderer {
-        +render(Grid grid) void
+        +render(const Grid& grid) void
     }
  
     class SfmlRenderer {
         -sf::RenderWindow window
         -int cellSize
         +SfmlRenderer(int width, int height, int cellSize)
-        +render(Grid grid) void
+        +render(const Grid& grid) void
         +isOpen() bool
         +handleEvents() void
     }

@@ -48,7 +48,7 @@ classDiagram
         +countAliveNeighbours(int x, int y) int
         +getWidth() int
         +getHeight() int
-        +operator==(Grid other) bool
+        +operator==(const Grid& other) bool
     }
  
     class Game {

@@ -51,14 +51,14 @@ void FileManager::save(const Grid& grid, const std::string& folder, int iteratio
         throw GameException("Cannot create file : " + path.string());
     }
     file << grid.getHeight() << " " << grid.getWidth() << "\n";
-    for (int y ; y < grid.getHeight(); y++){
-        for (int x ; x < grid.getWidth(); x++){
+    for (int y = 0; y < grid.getHeight(); y++){
+        for (int x = 0; x < grid.getWidth(); x++){
             file << grid.getCell(x, y).isAlive() << (x + 1 < grid.getWidth() ? ' ' : '\n');
     
         }
     }
     file.close();
     if(!file){
-        throw GameException("Cannot wirte file : " + path.string());
+        throw GameException("Cannot write file : " + path.string());
     }
 }

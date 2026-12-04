@@ -3,6 +3,8 @@
 #include "GameException.hpp"
 #include <fstream>
 #include <memory>
+#include <filesystem>
+#include <system_error>
 
 namespace {
     constexpr int MAX_SIZE = 1000;
@@ -35,4 +37,28 @@ Grid FileManager::load(const std::string& path, bool toric){
         throw GameException("Too much data in files : " + path);
     }
     return grid;
+}
+
+void FileManager::save(const Grid& grid, const std::string& folder, int iteration) {
+    std::error_code error;
+    std::filesystem::create_directories(folder, error);
+    if(error){
+        throw GameException("Cannot create folder : " + folder);
+    }
+    const auto path = std::filesystem::path(folder) / ("iteration_" + std::to_string(iteration) + ".txt");
+    std::ofstream file(path);
+    if(!file){
+        throw GameException("Cannot create file : " + path.string());
+    }
+    file << grid.getHeight() << " " << grid.getWidth() << "\n";
+    for (int y ; y < grid.getHeight(); y++){
+        for (int x ; x < grid.getWidth(); x++){
+            file << grid.getCell(x, y).isAlive() << (x + 1 < grid.getWidth() ? ' ' : '\n');
+    
+        }
+    }
+    file.close();
+    if(!file){
+        throw GameException("Cannot wirte file : " + path.string());
+    }
 }

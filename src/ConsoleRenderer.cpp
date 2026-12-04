@@ -6,7 +6,7 @@ void ConsoleRenderer::render(const Grid& grid){
         for(int x = 0; x < grid.getWidth(); x++){
             std::cout << (grid.getCell(x,y).isAlive() ? 1 : 0); //alternative plus visuelle # et .
         }
-        std::cout << std::endl;
+        std::cout << "\n";
     }
     std::cout << std::endl;
 }

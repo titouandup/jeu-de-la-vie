@@ -1,0 +1,17 @@
+#include "SfmlRenderer.hpp"
+#include "GameException.hpp"
+
+namespace {
+    constexpr int MAX_WINDOW_SIZE = 8192;
+}
+
+SfmlRenderer::SfmlRenderer(int width, int height, int cellSize) : cellSize(cellSize) {
+    if(width <= 0 || height <= 0 || cellSize <= 0 || width > MAX_WINDOW_SIZE / cellSize || height > MAX_WINDOW_SIZE / cellSize) {
+        throw GameException("Invalid window size");
+    }
+    const sf::Vector2u size(width * cellSize, height * cellSize);
+    window.create(sf::VideoMode(size), "Jeu de la vie");
+    if(!window.isOpen()){
+        throw GameException("Cannot open window");
+    }
+}

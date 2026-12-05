@@ -2,25 +2,32 @@
 
 ```mermaid
 flowchart TD
-    A([Début]) --> B[Lire les arguments : fichier, mode, n]
-    B --> C[Charger le fichier d'entrée]
+    A([Début]) --> B[Lire les arguments : fichier, mode, nombre, torique]
+    B --> B1{Arguments valides ?}
+    B1 -- Non --> E[Afficher l'aide ou une erreur] --> Z([Fin])
+    B1 -- Oui --> C[Charger le fichier d'entrée]
     C --> D{Fichier valide ?}
-    D -- Non --> E[Afficher une erreur] --> Z([Fin])
+    D -- Non --> E
     D -- Oui --> F{Mode ?}
 
-    F -- Console --> G[Calculer l'itération suivante]
-    G --> H[Sauvegarder la grille dans input_out/]
-    H --> I{n atteint ou grille stable ?}
-    I -- Non --> G
+    F -- Console --> G0{Nombre d'itérations atteint ?}
+    G0 -- Oui --> Z
+    G0 -- Non --> G[Calculer l'itération suivante]
+    G --> I{Grille stable ?}
     I -- Oui --> Z
+    I -- Non --> H[Enregistrer la grille dans le dossier _out]
+    H --> H1[Afficher la grille dans la console]
+    H1 --> G0
 
     F -- Graphique --> J[Ouvrir la fenêtre SFML]
     J --> K[Gérer les événements]
     K --> L{Fenêtre fermée ?}
     L -- Oui --> Z
-    L -- Non --> M[Calculer l'itération suivante]
-    M --> N[Afficher la grille]
-    N --> O[Attendre le délai]
+    L -- Non --> M{Délai écoulé et grille non stable ?}
+    M -- Oui --> M1[Calculer l'itération suivante]
+    M -- Non --> N[Afficher la grille]
+    M1 --> N
+    N --> O[Courte pause]
     O --> K
 ```
 
@@ -28,20 +35,27 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    A([step]) --> B[Créer une grille vide de même taille]
-    B --> C[Pour chaque cellule]
-    C --> D{Obstacle ?}
-    D -- Oui --> E[Garder son état]
-    D -- Non --> F[Compter les voisins vivants]
-    F --> G{Vivante ?}
-    G -- Oui --> H{2 ou 3 voisins ?}
-    H -- Oui --> I[Reste vivante]
-    H -- Non --> J[Meurt]
-    G -- Non --> K{3 voisins ?}
-    K -- Oui --> I
-    K -- Non --> L[Reste morte]
-    E & I & J & L --> M{Dernière cellule ?}
-    M -- Non --> C
-    M -- Oui --> N[Remplacer l'ancienne grille]
+    A([step]) --> B[Pour chaque cellule : compter les voisines vivantes]
+    B --> C[Demander à la règle le prochain état et le mémoriser]
+    C --> S[Considérer la grille comme stable]
+    S --> P[Parcourir à nouveau les cellules]
+    P --> D{Obstacle ou état inchangé ?}
+    D -- Oui --> M{Dernière cellule ?}
+    D -- Non --> E[Changer l'état de la cellule]
+    E --> F[La grille n'est plus stable]
+    F --> M
+    M -- Non --> P
+    M -- Oui --> N[Augmenter le numéro d'itération]
     N --> O([Fin])
+```
+
+## Règle de Conway (`ConwayRule`)
+
+```mermaid
+flowchart TD
+    A([nextAlive]) --> B{3 voisines vivantes ?}
+    B -- Oui --> V([Vivante])
+    B -- Non --> C{Vivante avec 2 voisines ?}
+    C -- Oui --> V
+    C -- Non --> D([Morte])
 ```

@@ -10,6 +10,8 @@ namespace {
     constexpr int MAX_SIZE = 1000;
 }
 
+// Auteur : Titouan Dupouy
+//  Fonction qui vérifie l'existence du fichier, sa taille puis crée une grille
 Grid FileManager::load(const std::string& path, bool toric){
     std::ifstream file(path);
     if(!file) {

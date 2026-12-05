@@ -49,3 +49,9 @@ bool Game::isStable() const {
 const Grid& Game:: getGrid() const {
     return grid;
 }
+
+//Auteur : Titouan Dupouy
+//Retourne l'itération
+int Game::getIteration() const {
+    return iteration;
+}

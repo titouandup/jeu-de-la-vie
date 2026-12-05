@@ -39,6 +39,13 @@ void Game::step() {
 }
 
 //Auteur : TItouan Dupouy
+//envoie le niveau de stabilité
 bool Game::isStable() const {
     return stable;
+}
+
+//Auteur : TItouan Dupouy
+//Retourne la grille
+const Grid& Game:: getGrid() const {
+    return grid;
 }

@@ -33,3 +33,22 @@ void SfmlRenderer::handleEvents() {
         }
     }
 }
+
+//Auteur : Titouan Dupouy
+//Dessine les cellules vivantes de la grille
+void SfmlRenderer::render(const Grid& grid) {
+    window.clear(sf::Color::Black);
+    const float step = static_cast<float>(cellSize);
+    const float side = cellSize > 2 ? step - 1.f : step;
+    sf::RectangleShape square({side,side});
+    square.setFillColor(sf::Color::White);
+    for(int y = 0; y < grid.getHeight(); y++) {
+        for(int x = 0; x < grid.getWidth(); x++) {
+            if(grid.getCell(x,y).isAlive()){
+                square.setPosition({x*step, y*step});
+                window.draw(square);
+            }
+        } 
+    }
+    window.display();
+}

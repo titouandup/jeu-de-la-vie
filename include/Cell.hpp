@@ -11,4 +11,5 @@ class Cell{
     std::unique_ptr<CellState> nextState(int aliveNeighbours) const;
     bool isAlive() const;
     void setState(std::unique_ptr<CellState> t);
+    bool isObstacle() const;
     };

@@ -7,6 +7,9 @@
 #include <algorithm>
 #include <sstream>
 #include <string>
+#include "ConwayRule.hpp"
+#include <filesystem>
+#include <iostream>
 
 namespace{
     //Auteur Titouan Dupouy
@@ -60,4 +63,32 @@ namespace{
             sf::sleep(sf::milliseconds(FRAME_PAUSE_MS));
         }
     }
+}
+
+int main(int argc, char* argv[]) {
+    if (argc < 4 || argc > 5 || (argc == 5 && std::string(argv[4]) != "torique")){
+        std::cerr << "Usage : " << argv[0] << " <fichier> console <iterations> [torique]\n" << "        " << argv[0] << " <fichier> graphique <delai_ms> [torique]\n";
+        return 1;
+    }
+    const std::string inputPath = argv[1];
+    const std::string mode = argv[2];
+    const bool toric = argc == 5;
+    try{
+        if(mode != "console" && mode != "graphique") {
+            throw GameException("Unknown mode : " + mode);
+        }
+        const int number = parsePositive(argv[3]);
+        ConwayRule rule;
+        Game game(FileManager::load(inputPath, toric), rule);
+        if(mode == "console") {
+            const auto folder = std::filesystem::path(inputPath).replace_extension().string() + "_out";
+            runConsole(game, folder, number);
+        } else {
+            runGraphic(game, number);
+        }
+    } catch (const std::exception& error) {
+        std::cerr << "Erreur : " << error.what() << "\n";
+        return 1;
+    }
+    return 0;
 }

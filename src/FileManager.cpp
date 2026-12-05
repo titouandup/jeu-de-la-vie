@@ -41,6 +41,8 @@ Grid FileManager::load(const std::string& path, bool toric){
     return grid;
 }
 
+// Auteur : Titouan Dupouy
+// Fonction qui enregistre dans un fichier une grille
 void FileManager::save(const Grid& grid, const std::string& folder, int iteration) {
     std::error_code error;
     std::filesystem::create_directories(folder, error);

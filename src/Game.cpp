@@ -37,3 +37,8 @@ void Game::step() {
     }
     iteration++;
 }
+
+//Auteur : TItouan Dupouy
+bool Game::isStable() const {
+    return stable;
+}

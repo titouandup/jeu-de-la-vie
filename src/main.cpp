@@ -39,7 +39,7 @@ namespace{
 
 
     constexpr int WINDOW_TARGET = 800;
-    constexpr int MAX_CELL_SIZE = 20;
+    constexpr int MAX_CELL_SIZE = 100;
     constexpr int FRAME_PAUSE_MS = 10;
 
     //Auteur : Titouan Dupouy

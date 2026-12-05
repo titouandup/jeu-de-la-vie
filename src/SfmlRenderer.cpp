@@ -22,3 +22,14 @@ SfmlRenderer::SfmlRenderer(int width, int height, int cellSize) : cellSize(cellS
 bool SfmlRenderer::isOpen() const {
     return window.isOpen();
 }
+
+
+//Auteur : Titouan Dupouy
+//Ferme la fenêtre quand on clique sur la croix
+void SfmlRenderer::handleEvents() {
+    while(const std::optional event = window.pollEvent()) {
+        if (event->is<sf::Event::Closed>()){
+            window.close();
+        }
+    }
+}

@@ -1,5 +1,4 @@
 #pragma once
-#include <iostream>
 #include <memory>
 #include "CellState.hpp"
 
@@ -8,8 +7,9 @@ class Cell{
     std::unique_ptr<CellState>state;
 
     public: 
-    bool isAlive() const; 
-    bool isObstacle;
-
     Cell(std::unique_ptr<CellState>s);
-};
+    std::unique_ptr<CellState> nextState(int aliveNeighbours) const;
+    bool isAlive() const;
+    void setState(std::unique_ptr<CellState> t);
+    bool isObstacle() const;
+    };

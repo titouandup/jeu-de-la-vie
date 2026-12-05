@@ -22,10 +22,10 @@ Projet block POO CPI A2 : Jeu de la vie en C++.
 | AliveState | `AliveState.hpp` | écrit (à aligner sur le diagramme) |
 | DeadState | `DeadState.hpp` | écrit (à aligner sur le diagramme) |
 | ObstacleState | `ObstacleState.hpp`, `.cpp` | à faire |
-| Grid | `Grid.hpp` écrit, `Grid.cpp` : constructeur écrit | en cours |
+| Grid | `Grid.hpp`, `.cpp` | écrit |
 | Game | `Game.hpp`, `.cpp` | à faire |
-| FileManager | `FileManager.hpp`, `.cpp` | à faire |
+| FileManager | `FileManager.hpp`, `.cpp` | écrit |
 | GameException | `GameException.hpp` | écrit |
-| Renderer | `Renderer.hpp` | à faire |
-| ConsoleRenderer | `ConsoleRenderer.hpp`, `.cpp` | à faire |
-| SfmlRenderer | `SfmlRenderer.hpp`, `.cpp` | à faire |
+| Renderer | `Renderer.hpp` | écrit |
+| ConsoleRenderer | `ConsoleRenderer.hpp`, `.cpp` | écrit (obstacles à afficher) |
+| SfmlRenderer | `SfmlRenderer.hpp`, `.cpp` | écrit (obstacles à afficher) |

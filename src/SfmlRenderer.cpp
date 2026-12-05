@@ -4,7 +4,8 @@
 namespace {
     constexpr int MAX_WINDOW_SIZE = 8192;
 }
-
+//Auteur : Titouan Dupouy
+//Constucteur par paramètres
 SfmlRenderer::SfmlRenderer(int width, int height, int cellSize) : cellSize(cellSize) {
     if(width <= 0 || height <= 0 || cellSize <= 0 || width > MAX_WINDOW_SIZE / cellSize || height > MAX_WINDOW_SIZE / cellSize) {
         throw GameException("Invalid window size");
@@ -14,4 +15,10 @@ SfmlRenderer::SfmlRenderer(int width, int height, int cellSize) : cellSize(cellS
     if(!window.isOpen()){
         throw GameException("Cannot open window");
     }
+}
+
+//Auteur : Titouan Dupouy
+//Renvoie l'état d'ouverture
+bool SfmlRenderer::isOpen() const {
+    return window.isOpen();
 }

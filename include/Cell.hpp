@@ -8,8 +8,8 @@ class Cell{
 
     public: 
     Cell(std::unique_ptr<CellState>s);
-    std::unique_ptr<CellState> nextState(int aliveNeighbours) const;
+    std::unique_ptr<CellState> nextState(int aliveNeighbours) const; // calcul prochain état sans appliquer
     bool isAlive() const;
-    void setState(std::unique_ptr<CellState> t);
+    void setState(std::unique_ptr<CellState> t); // remplace état actuel par nouveau
     bool isObstacle() const;
     };

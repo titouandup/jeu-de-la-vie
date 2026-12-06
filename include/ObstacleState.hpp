@@ -13,6 +13,6 @@ class ObstacleState : public CellState{
 
     bool isObstacle()const override;
 
-    std::unique_ptr<CellState>nextState(int aliveNeighbours) const override;
+    std::unique_ptr<CellState>nextState(int aliveNeighbours) const override; // renvoie obs. identique quelles que soient les voisines
 
 };

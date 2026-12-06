@@ -8,7 +8,7 @@ bool Cell::isAlive() const{
 }
 
 bool Cell::isObstacle() const {
-    return state->isObstacle();
+    return state-> isObstacle();
 }
 
 std::unique_ptr<CellState> Cell::nextState(int aliveNeighbours) const{

@@ -10,6 +10,8 @@ private:
     std::vector<std::vector<Cell>> cells;   // cells[y][x] : ligne = y, colonne = x
 
 public:
+    static constexpr int MAX_SIZE = 1000;   // taille maximale d'un côté, pour éviter une allocation énorme
+
     Grid(int width, int height, bool toric);
 
     Cell& getCell(int x, int y);

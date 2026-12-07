@@ -8,7 +8,6 @@
 #include <system_error>
 
 namespace {
-    constexpr int MAX_SIZE = 1000;
     constexpr int OBSTACLE_DEAD = 2;    // obstacle mort : n'évolue pas, jamais vivant
     constexpr int OBSTACLE_ALIVE = 3;   // obstacle vivant : n'évolue pas, compte comme voisin
 
@@ -31,7 +30,7 @@ Grid FileManager::load(const std::string& path, bool toric){
     }
     int height = 0;
     int width = 0;
-    if (!(file >> height >> width) || (height <= 0) || (height > MAX_SIZE) || (width <= 0) || (width>MAX_SIZE)){
+    if (!(file >> height >> width) || (height <= 0) || (height > Grid::MAX_SIZE) || (width <= 0) || (width > Grid::MAX_SIZE)){
         throw GameException("Invalid size in file: " + path);
     }
     Grid grid(width, height, toric);

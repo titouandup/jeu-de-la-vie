@@ -10,6 +10,7 @@
 #include "ConwayRule.hpp"
 #include <filesystem>
 #include <iostream>
+#include <utility>
 
 namespace{
     //Auteur Titouan Dupouy
@@ -21,6 +22,31 @@ namespace{
             throw GameException("Invalid number : " + text);
         }
         return value;
+    }
+
+    const std::string RANDOM_PREFIX = "aleatoire:";
+
+    // Auteur : Titouan Dupouy
+    // Vrai si l'argument demande une grille aléatoire plutôt qu'un fichier
+    bool isRandomSpec(const std::string& text) {
+        return text.rfind(RANDOM_PREFIX, 0) == 0;
+    }
+
+    // Auteur : Titouan Dupouy
+    // Lit "aleatoire:<hauteur>x<largeur>" et renvoie {hauteur, largeur}, sinon lance une GameException.
+    // Suppose que isRandomSpec(text) est vrai. La taille est limitée pour éviter une allocation énorme.
+    std::pair<int, int> parseRandomSpec(const std::string& text) {
+        const std::string dimensions = text.substr(RANDOM_PREFIX.size());
+        const auto separator = dimensions.find('x');
+        if (separator == std::string::npos) {
+            throw GameException("Invalid random grid (expected aleatoire:<height>x<width>) : " + text);
+        }
+        const int height = parsePositive(dimensions.substr(0, separator));
+        const int width = parsePositive(dimensions.substr(separator + 1));
+        if (height > Grid::MAX_SIZE || width > Grid::MAX_SIZE) {
+            throw GameException("Random grid too large : " + text);
+        }
+        return {height, width};
     }
 
     //Auteur Titouan Dupouy

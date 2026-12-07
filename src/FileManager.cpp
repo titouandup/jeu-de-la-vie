@@ -1,5 +1,6 @@
 #include "FileManager.hpp"
 #include "AliveState.hpp"
+#include "ObstacleState.hpp"
 #include "GameException.hpp"
 #include <fstream>
 #include <memory>
@@ -8,10 +9,13 @@
 
 namespace {
     constexpr int MAX_SIZE = 1000;
+    constexpr int OBSTACLE_DEAD = 2;    // obstacle mort : n'évolue pas, jamais vivant
+    constexpr int OBSTACLE_ALIVE = 3;   // obstacle vivant : n'évolue pas, compte comme voisin
 }
 
 // Auteur : Titouan Dupouy
 //  Fonction qui vérifie l'existence du fichier, sa taille puis crée une grille
+//  Valeurs des cellules : 0 morte, 1 vivante, 2 obstacle mort, 3 obstacle vivant
 Grid FileManager::load(const std::string& path, bool toric){
     std::ifstream file(path);
     if(!file) {
@@ -26,11 +30,13 @@ Grid FileManager::load(const std::string& path, bool toric){
     for(int y = 0; y < height ; y++){
         for(int x = 0; x < width ; x++){
             int value = 0;
-            if(!(file>>value)||((value != 0)&& (value != 1))){
+            if(!(file>>value)||(value < 0)||(value > OBSTACLE_ALIVE)){
                 throw GameException("Invalid or missing cell in file : " + path);
             }
             if(value == 1){                 // la grille est déjà remplie de cellules mortes
                 grid.getCell(x, y) = Cell(std::make_unique<AliveState>());
+            } else if(value == OBSTACLE_DEAD || value == OBSTACLE_ALIVE){
+                grid.getCell(x, y) = Cell(std::make_unique<ObstacleState>(value == OBSTACLE_ALIVE));
             }
         }
     }

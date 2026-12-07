@@ -1,5 +1,6 @@
 #include "SfmlRenderer.hpp"
 #include "GameException.hpp"
+#include <optional>
 
 namespace {
     constexpr int MAX_WINDOW_SIZE = 8192;
@@ -34,17 +35,31 @@ void SfmlRenderer::handleEvents() {
     }
 }
 
+namespace {
+    // Couleur d'une cellule, ou std::nullopt si rien à dessiner (cellule morte : fond noir)
+    std::optional<sf::Color> colorOf(const Cell& cell){
+        if(cell.isObstacle()){
+            return cell.isAlive() ? sf::Color(255, 90, 54) : sf::Color(130, 130, 130);
+        }
+        if(cell.isAlive()){
+            return sf::Color::White;
+        }
+        return std::nullopt;
+    }
+}
+
 //Auteur : Titouan Dupouy
-//Dessine les cellules vivantes de la grille
+//Dessine les cellules vivantes et les obstacles de la grille
 void SfmlRenderer::render(const Grid& grid) {
     window.clear(sf::Color::Black);
     const float step = static_cast<float>(cellSize);
     const float side = cellSize > 2 ? step - 1.f : step;
     sf::RectangleShape square({side,side});
-    square.setFillColor(sf::Color::White);
     for(int y = 0; y < grid.getHeight(); y++) {
         for(int x = 0; x < grid.getWidth(); x++) {
-            if(grid.getCell(x,y).isAlive()){
+            const auto color = colorOf(grid.getCell(x,y));
+            if(color){
+                square.setFillColor(*color);
                 square.setPosition({x*step, y*step});
                 window.draw(square);
             }

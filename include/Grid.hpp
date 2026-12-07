@@ -18,4 +18,5 @@ public:
     int getWidth() const;
     int getHeight() const;
     bool operator==(const Grid& other) const;
+    void randomize(double density, unsigned seed);
 };

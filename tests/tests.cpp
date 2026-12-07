@@ -8,6 +8,8 @@
 #include <string>
 #include <iostream>
 #include "ConwayRule.hpp"
+#include "GameException.hpp"
+#include <cmath>
 
 namespace tests {
     //Auteur : Titouan Dupouy
@@ -29,6 +31,17 @@ namespace tests {
         return grid;
     }
 
+    // Vrai si randomize lève une GameException pour cette densité
+    bool randomizeRejects(double density){
+        Grid grid(3, 3, false);
+        try {
+            grid.randomize(density, 1);
+        } catch (const GameException&) {
+            return true;
+        }
+        return false;
+    }
+
     // Remplace la cellule (x, y) par un obstacle, vivant ou mort.
     // Grid::operator== compare aussi les obstacles : les grilles attendues doivent donc les contenir
     void setObstacle(Grid& grid, int x, int y, bool alive){
@@ -42,6 +55,7 @@ int main() {
     using tests::checkAfter;
     using tests::makeGrid;
     using tests::setObstacle;
+    using tests::randomizeRejects;
     const ConwayRule rule;
 
     const std::vector<std::pair<int, int>> horizontal = {{1, 2}, {2, 2}, {3, 2}};
@@ -73,6 +87,24 @@ int main() {
     Grid sameDeadObstacleGrid = makeGrid(3, 3, false, {});
     setObstacle(sameDeadObstacleGrid, 1, 1, false);
 
+    Grid randomEmpty = makeGrid(4, 4, false, {});
+    randomEmpty.randomize(0.0, 7);
+    std::vector<std::pair<int, int>> everyCell;
+    for (int y = 0; y < 4; y++) {
+        for (int x = 0; x < 4; x++) {
+            everyCell.push_back({x, y});
+        }
+    }
+    Grid randomFull = makeGrid(4, 4, false, {});
+    setObstacle(randomFull, 1, 1, false);
+    randomFull.randomize(1.0, 7);
+    Grid expectedFull = makeGrid(4, 4, false, everyCell);
+    setObstacle(expectedFull, 1, 1, false);
+    Grid randomA = makeGrid(10, 10, false, {});
+    randomA.randomize(0.5, 42);
+    Grid randomB = makeGrid(10, 10, false, {});
+    randomB.randomize(0.5, 42);
+
     // l'obstacle vivant en (1,1) est la 3e voisine vivante de (1,0) : cette case doit naître
     Grid withNeighbourObstacle = makeGrid(3, 3, false, {{0, 0}, {2, 0}});
     setObstacle(withNeighbourObstacle, 1, 1, true);
@@ -92,6 +124,10 @@ int main() {
         {"== distingue obstacle mort et cellule morte", !(deadObstacleGrid == makeGrid(3, 3, false, {}))},
         {"== égales avec le même obstacle vivant", aliveObstacleGrid == expectedAliveObstacle},
         {"== égales avec le même obstacle mort", deadObstacleGrid == sameDeadObstacleGrid},
+        {"randomize densité 0 : grille vide", randomEmpty == makeGrid(4, 4, false, {})},
+        {"randomize densité 1 : tout vivant sauf l'obstacle", randomFull == expectedFull},
+        {"randomize : même graine, même grille", randomA == randomB},
+        {"randomize refuse une densité invalide", randomizeRejects(-0.1) && randomizeRejects(1.1) && randomizeRejects(std::nan(""))},
         {"obstacle vivant compte comme voisin", checkAfter(obstacleAsNeighbour, expectedNeighbourObstacle, 1)},
     };
 

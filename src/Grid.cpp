@@ -1,6 +1,8 @@
 #include "Grid.hpp"
 #include "GameException.hpp"
 #include "DeadState.hpp"
+#include "AliveState.hpp"
+#include <random>
 #include <memory>
 
 Grid::Grid(int width, int height, bool toric)
@@ -79,4 +81,21 @@ bool Grid::operator==(const Grid& other) const {
         }
     }
     return true;
+}
+
+// Rend vivante chaque cellule (hors obstacles) avec la probabilité density : 0 = aucune, 1 = toutes.
+// Les cellules déjà vivantes le restent. La même graine redonne toujours la même grille.
+void Grid::randomize(double density, unsigned seed) {
+    if (!(density >= 0.0 && density <= 1.0)) {
+        throw GameException("Invalid density");
+    }
+    std::mt19937 generator(seed);
+    std::bernoulli_distribution alive(density);
+    for (auto& row : cells) {
+        for (auto& cell : row) {
+            if (!cell.isObstacle() && alive(generator)) {
+                cell.setState(std::make_unique<AliveState>());
+            }
+        }
+    }
 }

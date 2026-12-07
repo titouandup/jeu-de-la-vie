@@ -11,6 +11,14 @@ namespace {
     constexpr int MAX_SIZE = 1000;
     constexpr int OBSTACLE_DEAD = 2;    // obstacle mort : n'évolue pas, jamais vivant
     constexpr int OBSTACLE_ALIVE = 3;   // obstacle vivant : n'évolue pas, compte comme voisin
+
+    // Code écrit dans le fichier pour une cellule (même format que celui lu par load)
+    int cellValue(const Cell& cell){
+        if(cell.isObstacle()){
+            return cell.isAlive() ? OBSTACLE_ALIVE : OBSTACLE_DEAD;
+        }
+        return cell.isAlive() ? 1 : 0;
+    }
 }
 
 // Auteur : Titouan Dupouy
@@ -48,7 +56,7 @@ Grid FileManager::load(const std::string& path, bool toric){
 }
 
 // Auteur : Titouan Dupouy
-// Fonction qui enregistre dans un fichier une grille
+// Fonction qui enregistre dans un fichier une grille, au même format que load (0, 1, 2, 3)
 void FileManager::save(const Grid& grid, const std::string& folder, int iteration) {
     std::error_code error;
     std::filesystem::create_directories(folder, error);
@@ -63,8 +71,7 @@ void FileManager::save(const Grid& grid, const std::string& folder, int iteratio
     file << grid.getHeight() << " " << grid.getWidth() << "\n";
     for (int y = 0; y < grid.getHeight(); y++){
         for (int x = 0; x < grid.getWidth(); x++){
-            file << grid.getCell(x, y).isAlive() << (x + 1 < grid.getWidth() ? ' ' : '\n');
-    
+            file << cellValue(grid.getCell(x, y)) << (x + 1 < grid.getWidth() ? ' ' : '\n');
         }
     }
     file.close();

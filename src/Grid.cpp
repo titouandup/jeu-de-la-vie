@@ -5,6 +5,8 @@
 #include <random>
 #include <memory>
 
+// Crée une grille de width x height cellules mortes. toric : les bords se rejoignent.
+// Lève GameException si une dimension est <= 0.
 Grid::Grid(int width, int height, bool toric)
     : width(width), height(height), toric(toric)
 {
@@ -20,6 +22,7 @@ Grid::Grid(int width, int height, bool toric)
     }
 }
 
+// Renvoie la cellule en (x, y), en lecture seule. Lève GameException hors de la grille.
 const Cell& Grid::getCell(int x, int y) const {
     if (x < 0 || x >= width || y < 0 || y >= height) {
         throw GameException("Cell out of grid");
@@ -27,6 +30,7 @@ const Cell& Grid::getCell(int x, int y) const {
     return cells[y][x];
 }
 
+// Même chose, mais la cellule renvoyée est modifiable.
 Cell& Grid::getCell(int x, int y) {
     // On délègue à la version const pour ne pas dupliquer le test de bornes.
     // Le const_cast est sûr : *this n'est pas const dans cette méthode.
@@ -34,14 +38,19 @@ Cell& Grid::getCell(int x, int y) {
     return const_cast<Cell&>(self.getCell(x, y));
 }
 
+// Nombre de colonnes de la grille.
 int Grid::getWidth() const {
     return width;
 }
 
+// Nombre de lignes de la grille.
 int Grid::getHeight() const {
     return height;
 }
 
+// Compte les voisines vivantes (sur 8) de la cellule (x, y). Les obstacles vivants comptent.
+// Mode torique : les bords se rejoignent. Sinon, les cases hors grille ne comptent pas.
+// Lève GameException si (x, y) est hors de la grille.
 int Grid::countAliveNeighbours(int x, int y) const {
     if (x < 0 || x >= width || y < 0 || y >= height) {
         throw GameException("Cell out of grid");
@@ -68,6 +77,8 @@ int Grid::countAliveNeighbours(int x, int y) const {
     return count;
 }
 
+// Deux grilles sont égales si elles ont les mêmes dimensions, le même mode torique
+// et, case par case, le même état vivant/mort et la même nature obstacle ou non.
 bool Grid::operator==(const Grid& other) const {
     if (width != other.width || height != other.height || toric != other.toric) {
         return false;                           // dimensions ou mode différents : grilles différentes

@@ -72,8 +72,9 @@ bool Grid::operator==(const Grid& other) const {
     }
     for (int y = 0; y < height; y++) {
         for (int x = 0; x < width; x++) {
-            if (cells[y][x].isAlive() != other.cells[y][x].isAlive()) {
-                return false;                   // une seule case différente suffit
+            if (cells[y][x].isAlive() != other.cells[y][x].isAlive()
+                || cells[y][x].isObstacle() != other.cells[y][x].isObstacle()) {
+                return false;                   // une seule case différente (état ou obstacle) suffit
             }
         }
     }

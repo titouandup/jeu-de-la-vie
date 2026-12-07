@@ -28,6 +28,11 @@ namespace tests {
         }
         return grid;
     }
+
+    // Remplace la cellule (x, y) par un obstacle, vivant ou mort
+    void setObstacle(Grid& grid, int x, int y, bool alive){
+        grid.getCell(x, y) = Cell(std::make_unique<ObstacleState>(alive));
+    }
 }
 
 // Auteur : Titouan Dupouy
@@ -35,6 +40,7 @@ namespace tests {
 int main() {
     using tests::checkAfter;
     using tests::makeGrid;
+    using tests::setObstacle;
     const ConwayRule rule;
 
     const std::vector<std::pair<int, int>> horizontal = {{1, 2}, {2, 2}, {3, 2}};
@@ -47,11 +53,22 @@ int main() {
     Game glider(makeGrid(6, 6, true, {{4, 3}, {5, 4}, {3, 5}, {4, 5}, {5, 5}}), rule);
 
     Grid withDeadObstacle = makeGrid(5, 5, false, horizontal);
-    withDeadObstacle.getCell(2, 1) = Cell(std::make_unique<ObstacleState>(false));
+    setObstacle(withDeadObstacle, 2, 1, false);
     Game deadObstacle(std::move(withDeadObstacle), rule);
 
     Grid withAliveObstacle = makeGrid(3, 3, false, {});
-    withAliveObstacle.getCell(1, 1) = Cell(std::make_unique<ObstacleState>(true));
+    setObstacle(withAliveObstacle, 1, 1, true);
+
+    Grid expectedDeadObstacle = makeGrid(5, 5, false, {{2, 2}, {2, 3}});
+    setObstacle(expectedDeadObstacle, 2, 1, false);
+
+    Grid expectedAliveObstacle = makeGrid(3, 3, false, {});
+    setObstacle(expectedAliveObstacle, 1, 1, true);
+
+    Grid aliveObstacleGrid = makeGrid(3, 3, false, {});
+    setObstacle(aliveObstacleGrid, 1, 1, true);
+    Grid deadObstacleGrid = makeGrid(3, 3, false, {});
+    setObstacle(deadObstacleGrid, 1, 1, false);
     Game aliveObstacle(std::move(withAliveObstacle), rule);
 
     const std::vector<std::pair<std::string, bool>> results = {
@@ -59,8 +76,10 @@ int main() {
         {"clignotant, 2 iterations", checkAfter(blinkerTwice, makeGrid(5, 5, false, horizontal), 2)},
         {"bloc stable", checkAfter(block, makeGrid(4, 4, false, square), 3) && block.isStable()},
         {"planeur sur grille torique", checkAfter(glider, makeGrid(6, 6, true, {{5, 4}, {0, 5}, {4, 0}, {5, 0}, {0, 0}}), 4)},
-        {"obstacle mort", checkAfter(deadObstacle, makeGrid(5, 5, false, {{2, 2}, {2, 3}}), 1)},
-        {"obstacle vivant", checkAfter(aliveObstacle, makeGrid(3, 3, false, {{1, 1}}), 3)},
+        {"obstacle mort", checkAfter(deadObstacle, expectedDeadObstacle, 1)},
+        {"obstacle vivant", checkAfter(aliveObstacle, expectedAliveObstacle, 3)},
+        {"== distingue obstacle vivant et cellule vivante", !(aliveObstacleGrid == makeGrid(3, 3, false, {{1, 1}}))},
+        {"== distingue obstacle mort et cellule morte", !(deadObstacleGrid == makeGrid(3, 3, false, {}))},
     };
 
     int failures = 0;

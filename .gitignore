@@ -2,4 +2,4 @@ exe
 *.o
 .vscode/
 build/
-jeu
+jeu*_out/

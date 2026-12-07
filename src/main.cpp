@@ -109,9 +109,7 @@ namespace{
 
 int main(int argc, char* argv[]) {
     if (argc < 4 || argc > 5 || (argc == 5 && std::string(argv[4]) != "torique")){
-        std::cerr << "Usage : " << argv[0] << " <fichier|aleatoire:HxL> console <iterations> [torique]\n"
-                  << "        " << argv[0] << " <fichier|aleatoire:HxL> graphique <delai_ms> [torique]\n"
-                  << "Exemple : " << argv[0] << " aleatoire:30x40 graphique 100 torique\n";
+        std::cerr << "Usage : " << argv[0] << " <fichier|aleatoire:HxL> console <iterations> [torique]\n" << "        " << argv[0] << " <fichier|aleatoire:HxL> graphique <delai_ms> [torique]\n" << "Exemple : " << argv[0] << " aleatoire:30x40 graphique 100 torique\n";
         return 1;
     }
     const std::string inputPath = argv[1];
@@ -125,9 +123,7 @@ int main(int argc, char* argv[]) {
         ConwayRule rule;
         Game game(makeStartGrid(inputPath, toric), rule);
         if(mode == "console") {
-            const auto folder = isRandomSpec(inputPath)
-                ? RANDOM_FOLDER
-                : std::filesystem::path(inputPath).replace_extension().string() + "_out";
+            const auto folder = isRandomSpec(inputPath) ? RANDOM_FOLDER : std::filesystem::path(inputPath).replace_extension().string() + "_out";
             runConsole(game, folder, number);
         } else {
             runGraphic(game, number);

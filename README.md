@@ -21,13 +21,21 @@ make clean    # supprime les fichiers générés
 ## Utilisation
 
 ```bash
-./jeu <fichier> console <iterations> [torique]
-./jeu <fichier> graphique <delai_ms> [torique]
+./jeu <fichier|aleatoire:HxL> console <iterations> [torique]
+./jeu <fichier|aleatoire:HxL> graphique <delai_ms> [torique]
+```
+
+Exemples :
+
+```bash
+./jeu planeur.txt console 10
+./jeu aleatoire:30x40 graphique 100 torique
 ```
 
 - **console** : calcule au plus `iterations` générations, les affiche (`0`/`1` pour les cellules, `o`/`O` pour un obstacle mort/vivant) et les enregistre dans le dossier `<nom_du_fichier>_out/`, un fichier par itération. Le calcul s'arrête dès que la grille ne change plus.
 - **graphique** : ouvre une fenêtre et calcule une génération toutes les `delai_ms` millisecondes. Cellule vivante en blanc, obstacle mort en gris, obstacle vivant en orange.
 - **torique** : les bords opposés de la grille se rejoignent.
+- **aleatoire:HxL** : à la place du fichier, génère une grille de `H` lignes et `L` colonnes (côté maximal 1000), avec environ 25 % de cellules vivantes, différente à chaque lancement. Elle ne contient pas d'obstacles. En mode console, les fichiers sont écrits dans `aleatoire_out/`, qui est réécrit à chaque lancement.
 
 ## Format du fichier d'entrée
 
@@ -87,5 +95,6 @@ Un obstacle n'évolue jamais, et un obstacle vivant compte comme voisin vivant p
 ## Limites actuelles
 
 - Seule une grille identique d'une génération à la suivante est considérée comme stable (les oscillateurs ne sont pas détectés).
+- Un fichier dont le nom commence par `aleatoire:` serait pris pour une demande de grille aléatoire.
 - Si la grille d'entrée est déjà stable, le mode console ne produit aucun fichier.
 - Le dossier de sortie n'est pas vidé avant une nouvelle exécution.

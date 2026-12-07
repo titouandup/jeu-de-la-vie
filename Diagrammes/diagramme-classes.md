@@ -42,6 +42,7 @@ classDiagram
     class Grid {
         -int width
         -int height
+        +int MAX_SIZE$
         -bool toric
         -vector~vector~Cell~~ cells
         +Grid(int width, int height, bool toric)
@@ -51,6 +52,7 @@ classDiagram
         +getWidth() int
         +getHeight() int
         +operator==(const Grid& other) bool
+        +randomize(double density, unsigned seed) void
     }
 
     class Rule {

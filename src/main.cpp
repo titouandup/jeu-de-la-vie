@@ -10,6 +10,7 @@
 #include "ConwayRule.hpp"
 #include <filesystem>
 #include <iostream>
+#include <random>
 #include <utility>
 
 namespace{
@@ -47,6 +48,21 @@ namespace{
             throw GameException("Random grid too large : " + text);
         }
         return {height, width};
+    }
+
+    constexpr double RANDOM_DENSITY = 0.25;
+    const std::string RANDOM_FOLDER = "aleatoire_out";
+
+    // Auteur : Titouan Dupouy
+    // Construit la grille de départ : aléatoire si l'argument est "aleatoire:<h>x<l>", sinon lue dans le fichier
+    Grid makeStartGrid(const std::string& source, bool toric) {
+        if (!isRandomSpec(source)) {
+            return FileManager::load(source, toric);
+        }
+        const auto [height, width] = parseRandomSpec(source);
+        Grid grid(width, height, toric);
+        grid.randomize(RANDOM_DENSITY, std::random_device{}());
+        return grid;
     }
 
     //Auteur Titouan Dupouy
@@ -93,7 +109,9 @@ namespace{
 
 int main(int argc, char* argv[]) {
     if (argc < 4 || argc > 5 || (argc == 5 && std::string(argv[4]) != "torique")){
-        std::cerr << "Usage : " << argv[0] << " <fichier> console <iterations> [torique]\n" << "        " << argv[0] << " <fichier> graphique <delai_ms> [torique]\n";
+        std::cerr << "Usage : " << argv[0] << " <fichier|aleatoire:HxL> console <iterations> [torique]\n"
+                  << "        " << argv[0] << " <fichier|aleatoire:HxL> graphique <delai_ms> [torique]\n"
+                  << "Exemple : " << argv[0] << " aleatoire:30x40 graphique 100 torique\n";
         return 1;
     }
     const std::string inputPath = argv[1];
@@ -105,9 +123,11 @@ int main(int argc, char* argv[]) {
         }
         const int number = parsePositive(argv[3]);
         ConwayRule rule;
-        Game game(FileManager::load(inputPath, toric), rule);
+        Game game(makeStartGrid(inputPath, toric), rule);
         if(mode == "console") {
-            const auto folder = std::filesystem::path(inputPath).replace_extension().string() + "_out";
+            const auto folder = isRandomSpec(inputPath)
+                ? RANDOM_FOLDER
+                : std::filesystem::path(inputPath).replace_extension().string() + "_out";
             runConsole(game, folder, number);
         } else {
             runGraphic(game, number);

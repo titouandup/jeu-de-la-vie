@@ -36,13 +36,13 @@ void SfmlRenderer::handleEvents() {
 }
 
 namespace {
-    // Couleur d'une cellule, ou std::nullopt si rien à dessiner (cellule morte : fond noir)
+    // Couleur d'une cellule, ou std::nullopt si rien à dessiner (cellule morte : fond blanc)
     std::optional<sf::Color> colorOf(const Cell& cell){
         if(cell.isObstacle()){
             return cell.isAlive() ? sf::Color(255, 90, 54) : sf::Color(130, 130, 130);
         }
         if(cell.isAlive()){
-            return sf::Color::White;
+            return sf::Color(46, 125, 80);
         }
         return std::nullopt;
     }
@@ -51,7 +51,7 @@ namespace {
 //Auteur : Titouan Dupouy
 //Dessine les cellules vivantes et les obstacles de la grille
 void SfmlRenderer::render(const Grid& grid) {
-    window.clear(sf::Color::Black);
+    window.clear(sf::Color::White);
     const float step = static_cast<float>(cellSize);
     const float side = cellSize > 2 ? step - 1.f : step;
     sf::RectangleShape square({side,side});

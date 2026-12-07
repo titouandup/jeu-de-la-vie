@@ -2,13 +2,19 @@
 
 ```mermaid
 flowchart TD
-    A([Début]) --> B[Lire les arguments : fichier, mode, nombre, torique]
+    A([Début]) --> B[Lire les arguments : fichier ou aleatoire:HxL, mode, nombre, torique]
     B --> B1{Arguments valides ?}
     B1 -- Non --> E[Afficher l'aide ou une erreur] --> Z([Fin])
-    B1 -- Oui --> C[Charger le fichier d'entrée]
+    B1 -- Oui --> S{Source ?}
+    S -- Fichier --> C[Charger le fichier d'entrée]
     C --> D{Fichier valide ?}
     D -- Non --> E
     D -- Oui --> F{Mode ?}
+    S -- aleatoire:HxL --> R[Créer une grille vide de H lignes et L colonnes]
+    R --> R1{Dimensions valides ?}
+    R1 -- Non --> E
+    R1 -- Oui --> R2[Rendre chaque cellule vivante avec 25 % de chances]
+    R2 --> F
 
     F -- Console --> G0{Nombre d'itérations atteint ?}
     G0 -- Oui --> Z

@@ -9,13 +9,19 @@ sequenceDiagram
     participant Gr as Grid
     participant Ru as ConwayRule
     participant C as Cell
-    participant R as Renderer
+    participant R as ConsoleRenderer
+    participant S as SfmlRenderer
 
-    U->>M: ./jeu fichier mode nombre [torique]
+    U->>M: ./jeu fichier|aleatoire:HxL mode nombre [torique]
     M->>Ru: ConwayRule()
-    M->>F: load(fichier, toric)
-    F->>Gr: Grid(width, height, toric)
-    F-->>M: Grid
+    alt source = fichier
+        M->>F: load(fichier, toric)
+        F->>Gr: Grid(width, height, toric)
+        F-->>M: Grid
+    else source = aleatoire:HxL
+        M->>Gr: Grid(width, height, toric)
+        M->>Gr: randomize(densité, graine)
+    end
     M->>G: Game(grid, rule)
 
     alt mode console
@@ -31,13 +37,13 @@ sequenceDiagram
             M->>R: render(grid)
         end
     else mode graphique
-        M->>R: SfmlRenderer(width, height, cellSize)
+        M->>S: SfmlRenderer(width, height, cellSize)
         loop tant que la fenêtre est ouverte
-            M->>R: handleEvents()
+            M->>S: handleEvents()
             opt délai écoulé et grille non stable
                 M->>G: step()
             end
-            M->>R: render(grid)
+            M->>S: render(grid)
         end
     end
 

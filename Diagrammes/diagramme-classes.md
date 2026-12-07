@@ -121,6 +121,7 @@ classDiagram
     Game ..> AliveState : crée
     Game ..> DeadState : crée
     Grid ..> DeadState : crée
+    Grid ..> AliveState : crée
 
     runtime_error <|-- GameException
     Grid ..> GameException : lève

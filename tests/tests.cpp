@@ -29,7 +29,8 @@ namespace tests {
         return grid;
     }
 
-    // Remplace la cellule (x, y) par un obstacle, vivant ou mort
+    // Remplace la cellule (x, y) par un obstacle, vivant ou mort.
+    // Grid::operator== compare aussi les obstacles : les grilles attendues doivent donc les contenir
     void setObstacle(Grid& grid, int x, int y, bool alive){
         grid.getCell(x, y) = Cell(std::make_unique<ObstacleState>(alive));
     }
@@ -69,6 +70,15 @@ int main() {
     setObstacle(aliveObstacleGrid, 1, 1, true);
     Grid deadObstacleGrid = makeGrid(3, 3, false, {});
     setObstacle(deadObstacleGrid, 1, 1, false);
+    Grid sameDeadObstacleGrid = makeGrid(3, 3, false, {});
+    setObstacle(sameDeadObstacleGrid, 1, 1, false);
+
+    // l'obstacle vivant en (1,1) est la 3e voisine vivante de (1,0) : cette case doit naître
+    Grid withNeighbourObstacle = makeGrid(3, 3, false, {{0, 0}, {2, 0}});
+    setObstacle(withNeighbourObstacle, 1, 1, true);
+    Game obstacleAsNeighbour(std::move(withNeighbourObstacle), rule);
+    Grid expectedNeighbourObstacle = makeGrid(3, 3, false, {{1, 0}});
+    setObstacle(expectedNeighbourObstacle, 1, 1, true);
     Game aliveObstacle(std::move(withAliveObstacle), rule);
 
     const std::vector<std::pair<std::string, bool>> results = {
@@ -80,6 +90,9 @@ int main() {
         {"obstacle vivant", checkAfter(aliveObstacle, expectedAliveObstacle, 3)},
         {"== distingue obstacle vivant et cellule vivante", !(aliveObstacleGrid == makeGrid(3, 3, false, {{1, 1}}))},
         {"== distingue obstacle mort et cellule morte", !(deadObstacleGrid == makeGrid(3, 3, false, {}))},
+        {"== égales avec le même obstacle vivant", aliveObstacleGrid == expectedAliveObstacle},
+        {"== égales avec le même obstacle mort", deadObstacleGrid == sameDeadObstacleGrid},
+        {"obstacle vivant compte comme voisin", checkAfter(obstacleAsNeighbour, expectedNeighbourObstacle, 1)},
     };
 
     int failures = 0;

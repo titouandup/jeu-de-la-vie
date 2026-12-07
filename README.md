@@ -25,13 +25,22 @@ make clean    # supprime les fichiers générés
 ./jeu <fichier> graphique <delai_ms> [torique]
 ```
 
-- **console** : calcule au plus `iterations` générations, les affiche et les enregistre dans le dossier `<nom_du_fichier>_out/`, un fichier par itération. Le calcul s'arrête dès que la grille ne change plus.
-- **graphique** : ouvre une fenêtre et calcule une génération toutes les `delai_ms` millisecondes.
+- **console** : calcule au plus `iterations` générations, les affiche (`0`/`1` pour les cellules, `o`/`O` pour un obstacle mort/vivant) et les enregistre dans le dossier `<nom_du_fichier>_out/`, un fichier par itération. Le calcul s'arrête dès que la grille ne change plus.
+- **graphique** : ouvre une fenêtre et calcule une génération toutes les `delai_ms` millisecondes. Cellule vivante en blanc, obstacle mort en gris, obstacle vivant en orange.
 - **torique** : les bords opposés de la grille se rejoignent.
 
 ## Format du fichier d'entrée
 
-La première ligne donne la hauteur puis la largeur, suivies de la grille (`0` morte, `1` vivante).
+La première ligne donne la hauteur puis la largeur, suivies de la grille :
+
+| Valeur | Cellule |
+|---|---|
+| `0` | morte |
+| `1` | vivante |
+| `2` | obstacle mort |
+| `3` | obstacle vivant |
+
+Un obstacle n'évolue jamais, et un obstacle vivant compte comme voisin vivant pour les cellules autour. Les fichiers écrits dans `<nom_du_fichier>_out/` suivent le même format.
 
 ```
 5 5
@@ -77,7 +86,6 @@ La première ligne donne la hauteur puis la largeur, suivies de la grille (`0` m
 
 ## Limites actuelles
 
-- Les obstacles ne peuvent pas encore être décrits dans le fichier d'entrée, ni distingués à l'affichage.
 - Seule une grille identique d'une génération à la suivante est considérée comme stable (les oscillateurs ne sont pas détectés).
 - Si la grille d'entrée est déjà stable, le mode console ne produit aucun fichier.
 - Le dossier de sortie n'est pas vidé avant une nouvelle exécution.

@@ -126,6 +126,7 @@ classDiagram
     SfmlRenderer ..> GameException : lève
     FileManager ..> Grid : crée / sauvegarde
     FileManager ..> AliveState : crée
+    FileManager ..> ObstacleState : crée
 
     Renderer <|.. ConsoleRenderer
     Renderer <|.. SfmlRenderer

@@ -9,10 +9,11 @@ namespace {
         if(cell.isObstacle()){
             return cell.isAlive() ? 'O' : 'o';
         }
-        return cell.isAlive() ? '1' : '0';
+        return cell.isAlive() ? '#' : '.';
     }
 }
-
+// Auteur : Titouan Dupouy
+// affiche dans la consoles
 void ConsoleRenderer::render(const Grid& grid){
     for(int y = 0; y < grid.getHeight(); y++){
         for(int x = 0; x < grid.getWidth(); x++){

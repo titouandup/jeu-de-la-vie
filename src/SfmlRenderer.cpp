@@ -36,34 +36,31 @@ void SfmlRenderer::handleEvents() {
 }
 
 namespace {
-    // Couleur d'une cellule, ou std::nullopt si rien à dessiner (cellule morte : fond blanc)
-    std::optional<sf::Color> colorOf(const Cell& cell){
+    // Couleur d'une cellule : vert si vivante, blanc si morte, orange/gris pour les obstacles
+    sf::Color colorOf(const Cell& cell){
         if(cell.isObstacle()){
             return cell.isAlive() ? sf::Color(255, 90, 54) : sf::Color(130, 130, 130);
         }
         if(cell.isAlive()){
             return sf::Color(46, 125, 80);
         }
-        return std::nullopt;
+        return sf::Color::White;
     }
 }
 
 //Auteur : Titouan Dupouy
-//Dessine les cellules vivantes et les obstacles de la grille
+//Dessine toutes les cellules de la grille (vivantes, mortes, obstacles), séparées par un trait gris
 void SfmlRenderer::render(const Grid& grid) {
-    window.clear(sf::Color::White);
+    window.clear(sf::Color(220, 224, 232));     // gris clair : visible entre les cases, forme la grille
     const float step = static_cast<float>(cellSize);
     const float side = cellSize > 2 ? step - 1.f : step;
     sf::RectangleShape square({side,side});
     for(int y = 0; y < grid.getHeight(); y++) {
         for(int x = 0; x < grid.getWidth(); x++) {
-            const auto color = colorOf(grid.getCell(x,y));
-            if(color){
-                square.setFillColor(*color);
-                square.setPosition({x*step, y*step});
-                window.draw(square);
-            }
-        } 
+            square.setFillColor(colorOf(grid.getCell(x,y)));
+            square.setPosition({x*step, y*step});
+            window.draw(square);
+        }
     }
     window.display();
 }
